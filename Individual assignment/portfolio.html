@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My Portfolio - Chang Yen Wei (Cyberpunk)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Load Model Viewer for .glb/.gltf files -->
+<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+
+<style>
+    /* GLOBAL */
+    body{
+        font-family:"Segoe UI", Arial, sans-serif;
+        margin:0;
+        background: radial-gradient(circle at top, #22d3ee 0, #0f172a 40%, #020617 100%);
+        color:#e5e7eb;
+    }
+
+    /* HEADER */
+    header{
+        padding:20px 10px;
+        text-align:center;
+        border-bottom:2px solid #f97316;
+        box-shadow:0 0 30px rgba(250,204,21,0.35);
+        position:relative;
+        overflow:hidden;
+    }
+    header h1{
+        margin:0;
+        font-size:28px;
+        text-transform:uppercase;
+        letter-spacing:3px;
+        color:#f9fafb;
+        text-shadow:0 0 10px rgba(56,189,248,1);
+    }
+    header p{
+        margin:5px 0 0 0;
+        font-size:13px;
+        color:#e5e7eb;
+    }
+
+    /* NAV BAR */
+    .menu{
+        display:flex;
+        list-style:none;
+        padding:6px;
+        margin:0;
+        justify-content:center;
+        background:#020617;
+        border-bottom:1px solid rgba(148,163,184,0.4);
+        gap:6px;
+        flex-wrap:wrap;
+    }
+    .menu li a{
+        display:inline-block;
+        padding:8px 14px;
+        color:#e5e7eb;
+        text-decoration:none;
+        font-size:12px;
+        letter-spacing:1px;
+        border-radius:999px;
+        border:1px solid rgba(148,163,184,0.7);
+        background:radial-gradient(circle at top,#0f172a 0,#020617 70%);
+        box-shadow:0 0 10px rgba(59,130,246,0.6);
+        transition:0.25s;
+        text-transform:uppercase;
+    }
+    .menu li a:hover{
+        transform:translateY(-2px) scale(1.05);
+        box-shadow:0 0 15px rgba(244,63,94,1);
+        border-color:#f97316;
+    }
+
+    /* PAGE CONTAINER */
+    .container{
+        max-width:1000px;
+        margin:22px auto;
+        padding:0 16px 40px 16px;
+    }
+    .cyber-card{
+        background:rgba(15,23,42,0.94);
+        border-radius:18px;
+        border:1px solid rgba(148,163,184,0.7);
+        box-shadow:0 0 30px rgba(8,47,73,0.9);
+        padding:18px;
+        position:relative;
+    }
+
+    h2{
+        margin-top:10px;
+        font-size:18px;
+        text-transform:uppercase;
+        letter-spacing:2px;
+        color:#facc15;
+        border-bottom:1px solid rgba(148,163,184,0.7);
+        padding-bottom:6px;
+    }
+
+    /* PROJECT CARDS */
+    .projects{
+        display:flex;
+        flex-wrap:wrap;
+        gap:22px;
+        margin-top:18px;
+    }
+
+    .project-card{
+        flex:1 1 300px;
+        background:rgba(3,7,18,0.85);
+        border-radius:14px;
+        overflow:hidden;
+        border:1px solid rgba(148,163,184,0.4);
+        box-shadow:0 0 15px rgba(15,23,42,0.8);
+        transition:0.3s;
+    }
+    .project-card:hover{
+        transform:scale(1.03);
+        box-shadow:0 0 25px rgba(244,63,94,1);
+    }
+
+    /* 3D MODEL VIEWER */
+    model-viewer{
+        width:100%;
+        height:240px;
+        background:#020617;
+        border-bottom:1px solid rgba(148,163,184,0.4);
+    }
+
+    /* Poster image & AR video share same size */
+    .project-card img,
+    .project-card video{
+        width:100%;
+        height:240px;
+        object-fit:cover;
+        background:#020617;
+        border-bottom:1px solid rgba(148,163,184,0.4);
+        display:block;
+        cursor:pointer;
+    }
+
+    .content{
+        padding:14px;
+    }
+    .content h3{
+        margin:4px 0 6px 0;
+        color:#facc15;
+        text-transform:uppercase;
+        letter-spacing:1px;
+        font-size:15px;
+    }
+    .content p{
+        margin:0;
+        font-size:13px;
+        line-height:1.5;
+        color:#e5e7eb;
+    }
+
+    /* MODAL for full poster */
+    .modal{
+        display:none;              /* hidden by default */
+        position:fixed;
+        z-index:999;
+        inset:0;
+        background:rgba(0,0,0,0.85);
+        align-items:center;
+        justify-content:center;
+    }
+    .modal-inner{
+        position:relative;
+        max-width:90%;
+        max-height:90%;
+        box-shadow:0 0 25px rgba(56,189,248,0.9);
+        border-radius:12px;
+        overflow:hidden;
+        border:1px solid rgba(148,163,184,0.7);
+        background:#020617;
+    }
+    .modal-inner img{
+        display:block;
+        width:100%;
+        height:auto;
+    }
+    .modal-close{
+        position:absolute;
+        top:8px;
+        right:10px;
+        background:#0f172a;
+        color:#fef3c7;
+        border:1px solid rgba(248,250,252,0.6);
+        border-radius:999px;
+        padding:4px 10px;
+        font-size:12px;
+        cursor:pointer;
+        text-transform:uppercase;
+        letter-spacing:1px;
+        box-shadow:0 0 10px rgba(244,63,94,0.9);
+    }
+    .modal-close:hover{
+        background:#991b1b;
+    }
+
+    /* FOOTER */
+    footer{
+        text-align:center;
+        padding:12px;
+        background:#020617;
+        color:#9ca3af;
+        font-size:11px;
+        border-top:1px solid rgba(148,163,184,0.4);
+    }
+
+    @media (max-width:700px){
+        .menu{
+            flex-direction:column;
+        }
+    }
+</style>
+
+<script>
+// Open poster modal
+function openPosterModal(){
+    document.getElementById("posterModal").style.display = "flex";
+}
+// Close poster modal
+function closePosterModal(){
+    document.getElementById("posterModal").style.display = "none";
+}
+</script>
+</head>
+
+<body>
+<header>
+    <h1>My Portfolio</h1>
+    <p>Selected Works • Cyberpunk Neon Theme</p>
+</header>
+
+<ul class="menu">
+    <li><a href="index.html">Homepage</a></li>
+    <li><a href="biodata.html">My Biodata</a></li>
+    <li><a href="portfolio.html">My Portfolio</a></li>
+    <li><a href="video.html">My Video</a></li>
+    <li><a href="comments.html">Comments</a></li>
+</ul>
+
+<div class="container">
+    <div class="cyber-card">
+
+        <h2>Featured Projects</h2>
+        <p>Below are some of my academic and personal projects, including 3D modelling, poster design, and AR work.</p>
+
+        <div class="projects">
+
+            <!-- 3D MODEL VIEWER CARD -->
+            <div class="project-card">
+                <model-viewer
+                    src="deadpool.glb"
+                    alt="Deadpool 3D model"
+                    camera-controls
+                    auto-rotate
+                    auto-rotate-delay="500"
+                    rotation-per-second="20deg"
+                    interaction-prompt="auto"
+                    exposure="1.0">
+                </model-viewer>
+
+                <div class="content">
+                    <h3>3D Character Modelling</h3>
+                    <p>
+                        A alien model created in Blender and presented using a real-time web-based
+                        <code>.glb</code> viewer. Users can rotate, zoom, and interact with the model directly in the browser.
+                    </p>
+                </div>
+            </div>
+
+            <!-- POSTER PROJECT (CLICK TO OPEN MODAL) -->
+            <div class="project-card">
+                <img src="poster.jpg" alt="Poster Design" onclick="openPosterModal()">
+                <div class="content">
+                    <h3>Multimedia Poster Design</h3>
+                    <p>A poster designed using Adobe Photoshop, applying colour theory, layout, and typography principles.</p>
+                </div>
+            </div>
+
+            <!-- AR PROJECT (VIDEO PREVIEW) -->
+            <div class="project-card">
+                <video src="video1.mp4" controls muted loop></video>
+                <div class="content">
+                    <h3>Augmented Reality Demo</h3>
+                    <p>An AR-inspired video showing a 3D character interaction, demonstrating immersive multimedia storytelling.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- POSTER MODAL -->
+<div id="posterModal" class="modal">
+    <div class="modal-inner">
+        <button type="button" class="modal-close" onclick="closePosterModal()">Close ✕</button>
+        <img src="poster.jpg" alt="Full-size Poster">
+    </div>
+</div>
+
+<footer>
+    &copy; 2025 Chang Yen Wei — Cyberpunk Portfolio
+</footer>
+
+</body>
+</html>

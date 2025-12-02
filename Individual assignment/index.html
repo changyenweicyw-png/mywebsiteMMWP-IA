@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Homepage - Chang Yen Wei (Cyberpunk)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    /* GLOBAL */
+    body{
+        font-family: "Segoe UI", Arial, sans-serif;
+        margin:0;
+        background: radial-gradient(circle at top, #22d3ee 0, #0f172a 40%, #020617 100%);
+        color:#e5e7eb;
+        line-height:1.7;
+    }
+
+    /* HEADER  */
+    header{
+        padding:22px 10px 16px 10px;
+        text-align:center;
+        position:relative;
+        overflow:hidden;
+        border-bottom:2px solid #f97316;
+        box-shadow:0 0 30px rgba(250,204,21,0.4);
+    }
+    header::before{
+        content:"";
+        position:absolute;
+        inset:0;
+        background:linear-gradient(120deg,rgba(244,63,94,0.3),
+                                          rgba(56,189,248,0.25),
+                                          rgba(250,204,21,0.25));
+        mix-blend-mode:screen;
+        opacity:0.5;
+        pointer-events:none;
+    }
+    .header-inner{
+        position:relative;
+        z-index:1;
+    }
+    header h1{
+        margin:0;
+        font-size:26px;
+        letter-spacing:4px;
+        text-transform:uppercase;
+        color:#f9fafb;
+        text-shadow:0 0 8px rgba(56,189,248,0.9);
+    }
+    header p{
+        margin:6px 0 0 0;
+        font-size:13px;
+        color:#e5e7eb;
+        text-transform:uppercase;
+        letter-spacing:2px;
+    }
+
+    /* NAVIGATION  */
+    .menu{
+        display:flex;
+        list-style:none;
+        padding:6px 6px 10px 6px;
+        margin:0;
+        justify-content:center;
+        background-color:#020617;
+        border-bottom:1px solid rgba(148,163,184,0.4);
+        gap:6px;
+        flex-wrap:wrap;
+    }
+    .menu li{
+        padding:0;
+    }
+    .menu li a{
+        display:inline-block;
+        text-decoration:none;
+        font-size:12px;
+        text-transform:uppercase;
+        letter-spacing:1px;
+        color:#e5e7eb;
+        padding:8px 14px;
+        border-radius:999px;
+        border:1px solid rgba(148,163,184,0.7);
+        background:radial-gradient(circle at top,#0f172a 0,#020617 70%);
+        box-shadow:0 0 10px rgba(59,130,246,0.7);
+        transition:transform 0.2s, box-shadow 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .menu li a:hover{
+        transform:translateY(-2px) scale(1.03);
+        box-shadow:0 0 16px rgba(244,63,94,1);
+        border-color:#f97316;
+        color:#fef3c7;
+    }
+
+    /*  MAIN CONTAINER  */
+    .container{
+        max-width:960px;
+        margin:22px auto 32px auto;
+        padding:0 14px 0 14px;
+    }
+
+    .cyber-card{
+        background:rgba(15,23,42,0.94);
+        border-radius:18px;
+        border:1px solid rgba(148,163,184,0.7);
+        box-shadow:0 0 30px rgba(8,47,73,0.9);
+        padding:18px 18px 24px 18px;
+        position:relative;
+        overflow:hidden;
+    }
+
+    /* corner accents */
+    .cyber-card::before,
+    .cyber-card::after{
+        content:"";
+        position:absolute;
+        width:120px;
+        height:120px;
+        border:2px solid rgba(56,189,248,0.4);
+        border-radius:50%;
+        filter:blur(4px);
+        opacity:0.5;
+        pointer-events:none;
+    }
+    .cyber-card::before{
+        top:-60px;
+        left:-30px;
+    }
+    .cyber-card::after{
+        bottom:-70px;
+        right:-10px;
+    }
+
+    /* small scanning line */
+    .scan-line{
+        position:absolute;
+        left:0;
+        right:0;
+        top:0;
+        height:2px;
+        background:linear-gradient(90deg,transparent, #22d3ee, #f97316, transparent);
+        animation:scan 3s linear infinite;
+        opacity:0.7;
+    }
+    @keyframes scan{
+        0%{ transform:translateX(-100%); }
+        100%{ transform:translateX(100%); }
+    }
+
+    /* INTRO SECTION */
+    .intro{
+        display:flex;
+        flex-wrap:wrap;
+        gap:20px;
+        align-items:center;
+        position:relative;
+        z-index:1;
+    }
+    .intro-text{
+        flex:1 1 290px;
+    }
+    .intro-text h2{
+        margin-top:0;
+        font-size:18px;
+        color:#facc15;
+        text-transform:uppercase;
+        letter-spacing:2px;
+        border-bottom:1px solid rgba(148,163,184,0.7);
+        padding-bottom:6px;
+    }
+    .intro-text p{
+        font-size:14px;
+        color:#e5e7eb;
+    }
+    .highlight{
+        color:#22d3ee;
+    }
+
+    .intro-img{
+        flex:0 0 220px;
+        text-align:center;
+    }
+
+    
+    .avatar-ring{
+        width:200px;
+        height:200px;
+        border-radius:50%;
+        background:conic-gradient(from 120deg,#22d3ee,#f97316,#a855f7,#22d3ee);
+        padding:4px;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        box-shadow:0 0 26px rgba(56,189,248,0.9),
+                   0 0 40px rgba(168,85,247,0.4);
+        
+    }
+
+    .profile-pic{
+        width:180px;
+        height:180px;
+        border-radius:50%;
+        object-fit:cover;
+        background-color:#020617;
+        box-shadow:0 0 20px rgba(15,23,42,0.9);
+        transition:0.3s;
+    }
+
+    .hint{
+        font-size:11px;
+        color:#9ca3af;
+        margin-top:6px;
+    }
+
+    /*  SKILLS SECTION */
+    .skills{
+        margin-top:22px;
+        position:relative;
+        z-index:1;
+    }
+    .skills h2{
+        margin-top:0;
+        font-size:16px;
+        text-transform:uppercase;
+        letter-spacing:2px;
+        color:#facc15;
+        border-bottom:1px solid rgba(148,163,184,0.7);
+        padding-bottom:6px;
+    }
+    .skills-list{
+        display:flex;
+        flex-wrap:wrap;
+        gap:8px;
+        margin-top:8px;
+    }
+    .skill-pill{
+        font-size:12px;
+        padding:6px 10px;
+        border-radius:999px;
+        border:1px solid rgba(148,163,184,0.9);
+        background:radial-gradient(circle at top,#0b1120 0,#020617 70%);
+        box-shadow:0 0 10px rgba(56,189,248,0.6);
+        color:#e5e7eb;
+        white-space:nowrap;
+    }
+
+    /* FOOTER*/
+    footer{
+        text-align:center;
+        padding:12px;
+        font-size:11px;
+        color:#9ca3af;
+        background-color:#020617;
+        border-top:1px solid rgba(148,163,184,0.4);
+    }
+
+    /*  RESPONSIVE */
+    @media (max-width:720px){
+        .menu{
+            flex-direction:column;
+            align-items:center;
+        }
+        .container{
+            margin:18px 8px 26px 8px;
+            padding:0;
+        }
+        .cyber-card{
+            padding:14px 12px 22px 12px;
+        }
+    }
+</style>
+
+<script type="text/javascript">
+function bigImg(x){
+    x.style.width  = "195px";
+    x.style.height = "195px";
+}
+function normalImg(x){
+    x.style.width  = "180px";
+    x.style.height = "180px";
+}
+</script>
+</head>
+
+<body>
+<header>
+    <div class="header-inner">
+        <h1>CHANG YEN WEI</h1>
+        <p>Multimedia Web Programming • Personal Page</p>
+    </div>
+</header>
+
+<ul class="menu">
+    <li><a href="index.html">Homepage</a></li>
+    <li><a href="biodata.html">My Biodata</a></li>
+    <li><a href="portfolio.html">My Portfolio</a></li>
+    <li><a href="video.html">My Video</a></li>
+    <li><a href="comments.html">Comments</a></li>
+</ul>
+
+<div class="container">
+    <div class="cyber-card">
+        <div class="scan-line"></div>
+
+        <!-- INTRO SECTION -->
+        <section class="intro">
+            <div class="intro-text">
+                <h2>Overview</h2>
+                <p>
+                    Hello, I’m <span class="highlight">Chang Yen Wei</span>, a student in the
+                    <span class="highlight">Multimedia Technology</span> programme at
+                    <span class="highlight">Universiti Malaysia Sabah, Labuan International Campus (UMSKAL)</span>.
+                </p>
+                <p>
+                    This cyberpunk-themed homepage is created for my
+                    <span class="highlight">Multimedia Web Programming</span> assignment.
+                    It demonstrates my ability to design a responsive personal website using HTML, CSS,
+                    and basic JavaScript – inspired by neon city lights and futuristic user interfaces.
+                </p>
+                <p>
+                    Through the navigation bar above, you can access my biodata and weekly timetable,
+                    portfolio of projects, a short video introduction, and a comments page where you can share feedback.
+                </p>
+            </div>
+
+            <div class="intro-img">
+                <div class="avatar-ring">
+                    <img src="imagesprofile.jpg" alt="Profile picture of Chang Yen Wei"
+                         class="profile-pic"
+                         onmouseover="bigImg(this)" onmouseout="normalImg(this)">
+                </div>
+                <p class="hint">(Hover over my photo to trigger the cyber zoom effect.)</p>
+            </div>
+        </section>
+
+        <!-- SKILLS SECTION -->
+        <section class="skills">
+            <h2>Skills &amp; Interests</h2>
+            <div class="skills-list">
+                <span class="skill-pill">HTML5 &amp; CSS3</span>
+                <span class="skill-pill">Basic JavaScript</span>
+                <span class="skill-pill">Responsive Web Design</span>
+                <span class="skill-pill">Multimedia Editing</span>
+                <span class="skill-pill">UI / UX Fundamentals</span>
+                <span class="skill-pill">3D Modelling &amp; Animation</span>
+                <span class="skill-pill">Augmented Reality (AR)</span>
+                <span class="skill-pill">Photography &amp; Visual Storytelling</span>
+                <span class="skill-pill">Creative Problem Solving</span>
+                <span class="skill-pill">Gaming &amp; Digital Art</span>
+            </div>
+        </section>
+    </div>
+</div>
+
+<footer>
+&copy; 2025 Chang Yen Wei •</footer>
+</body>
+</html>

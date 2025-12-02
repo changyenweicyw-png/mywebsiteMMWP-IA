@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My Biodata - Chang Yen Wei (Cyberpunk)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+    /* ===== GLOBAL ===== */
+    body{
+        font-family: "Segoe UI", Arial, sans-serif;
+        margin:0;
+        background: radial-gradient(circle at top, #22d3ee 0, #0f172a 40%, #020617 100%);
+        color:#e5e7eb;
+        line-height:1.7;
+    }
+
+    /* ===== HEADER ===== */
+    header{
+        padding:22px 10px 16px 10px;
+        text-align:center;
+        position:relative;
+        overflow:hidden;
+        border-bottom:2px solid #f97316;
+        box-shadow:0 0 30px rgba(250,204,21,0.4);
+    }
+    header::before{
+        content:"";
+        position:absolute;
+        inset:0;
+        background:linear-gradient(120deg,rgba(244,63,94,0.3),
+                                          rgba(56,189,248,0.25),
+                                          rgba(250,204,21,0.25));
+        mix-blend-mode:screen;
+        opacity:0.5;
+        pointer-events:none;
+    }
+    .header-inner{
+        position:relative;
+        z-index:1;
+    }
+    header h1{
+        margin:0;
+        font-size:24px;
+        letter-spacing:3px;
+        text-transform:uppercase;
+        color:#f9fafb;
+        text-shadow:0 0 8px rgba(56,189,248,0.9);
+    }
+    header p{
+        margin:6px 0 0 0;
+        font-size:13px;
+        color:#e5e7eb;
+        text-transform:uppercase;
+        letter-spacing:2px;
+    }
+
+    /* ===== NAVIGATION ===== */
+    .menu{
+        display:flex;
+        list-style:none;
+        padding:6px 6px 10px 6px;
+        margin:0;
+        justify-content:center;
+        background-color:#020617;
+        border-bottom:1px solid rgba(148,163,184,0.4);
+        gap:6px;
+        flex-wrap:wrap;
+    }
+    .menu li{
+        padding:0;
+    }
+    .menu li a{
+        display:inline-block;
+        text-decoration:none;
+        font-size:12px;
+        text-transform:uppercase;
+        letter-spacing:1px;
+        color:#e5e7eb;
+        padding:8px 14px;
+        border-radius:999px;
+        border:1px solid rgba(148,163,184,0.7);
+        background:radial-gradient(circle at top,#0f172a 0,#020617 70%);
+        box-shadow:0 0 10px rgba(59,130,246,0.7);
+        transition:transform 0.2s, box-shadow 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .menu li a:hover{
+        transform:translateY(-2px) scale(1.03);
+        box-shadow:0 0 16px rgba(244,63,94,1);
+        border-color:#f97316;
+        color:#fef3c7;
+    }
+
+    /* ===== MAIN CONTAINER ===== */
+    .container{
+        max-width:960px;
+        margin:22px auto 32px auto;
+        padding:0 14px;
+    }
+    .cyber-card{
+        background:rgba(15,23,42,0.94);
+        border-radius:18px;
+        border:1px solid rgba(148,163,184,0.7);
+        box-shadow:0 0 30px rgba(8,47,73,0.9);
+        padding:18px 18px 24px 18px;
+        position:relative;
+        overflow:hidden;
+    }
+    .cyber-card::before,
+    .cyber-card::after{
+        content:"";
+        position:absolute;
+        width:120px;
+        height:120px;
+        border:2px solid rgba(56,189,248,0.4);
+        border-radius:50%;
+        filter:blur(4px);
+        opacity:0.5;
+        pointer-events:none;
+    }
+    .cyber-card::before{
+        top:-60px;
+        left:-30px;
+    }
+    .cyber-card::after{
+        bottom:-70px;
+        right:-10px;
+    }
+    .scan-line{
+        position:absolute;
+        left:0;
+        right:0;
+        top:0;
+        height:2px;
+        background:linear-gradient(90deg,transparent, #22d3ee, #f97316, transparent);
+        animation:scan 3s linear infinite;
+        opacity:0.7;
+    }
+    @keyframes scan{
+        0%{ transform:translateX(-100%); }
+        100%{ transform:translateX(100%); }
+    }
+
+    h2{
+        margin-top:0;
+        font-size:18px;
+        text-transform:uppercase;
+        letter-spacing:2px;
+        color:#facc15;
+        border-bottom:1px solid rgba(148,163,184,0.7);
+        padding-bottom:6px;
+    }
+
+    /* ===== TABLE STYLES ===== */
+    .biodata-table,
+    .timetable{
+        width:100%;
+        border-collapse:collapse;
+        margin-top:10px;
+        font-size:13px;
+    }
+    .biodata-table th,
+    .biodata-table td,
+    .timetable th,
+    .timetable td{
+        border:1px solid rgba(148,163,184,0.8);
+        padding:6px 8px;
+    }
+
+    .biodata-table th{
+        background:linear-gradient(90deg,#0f172a,#1f2937);
+        color:#e5e7eb;
+        text-align:left;
+    }
+    .biodata-table td{
+        background-color:rgba(15,23,42,0.9);
+    }
+
+    .timetable th{
+        background:linear-gradient(90deg,#f97316,#eab308);
+        color:#111827;
+        text-transform:uppercase;
+        font-size:12px;
+    }
+    .timetable td{
+        text-align:center;
+        background-color:rgba(15,23,42,0.95);
+        color:#e5e7eb;
+    }
+    .timetable td.time{
+        background-color:#111827;
+        font-weight:bold;
+        color:#facc15;
+    }
+
+    footer{
+        text-align:center;
+        padding:12px;
+        font-size:11px;
+        color:#9ca3af;
+        background-color:#020617;
+        border-top:1px solid rgba(148,163,184,0.4);
+    }
+
+    @media (max-width:700px){
+        .container{
+            margin:18px 8px 26px 8px;
+        }
+        .cyber-card{
+            padding:14px 12px 22px 12px;
+        }
+        .timetable th,
+        .timetable td{
+            font-size:11px;
+            padding:4px;
+        }
+    }
+</style>
+</head>
+
+<body>
+<header>
+    <div class="header-inner">
+        <h1>My Biodata</h1>
+        <p>Profile &amp; Weekly Schedule • Cyberpunk Theme</p>
+    </div>
+</header>
+
+<ul class="menu">
+    <li><a href="index.html">Homepage</a></li>
+    <li><a href="biodata.html">My Biodata</a></li>
+    <li><a href="portfolio.html">My Portfolio</a></li>
+    <li><a href="video.html">My Video</a></li>
+    <li><a href="comments.html">Comments</a></li>
+</ul>
+
+<div class="container">
+    <div class="cyber-card">
+        <div class="scan-line"></div>
+
+        <section>
+            <h2>Personal Information</h2>
+            <table class="biodata-table">
+                <tr><th>Full Name</th><td>Chang Yen Wei</td></tr>
+                <tr><th>Student ID</th><td>BI23110114</td></tr>
+                <tr><th>Programme</th><td>Multimedia Technology</td></tr>
+                <tr><th>Institution</th><td>Universiti Malaysia Sabah Labuan International Campus (UMSKAL)</td></tr>
+                <tr><th>Date of Birth</th><td>6 March 2003</td></tr>
+                <tr><th>Hometown</th><td>Ipoh, Perak</td></tr>
+                <tr><th>Email</th><td>CHANGYENWE@bi23.iluv.ums.edu.my</td></tr>
+            </table>
+        </section>
+
+        <section style="margin-top:22px;">
+            <h2>My Weekly Timetable</h2>
+            <p style="font-size:13px;">
+                This timetable shows my typical weekly schedule for the current semester.
+            </p>
+            <table class="timetable">
+                <tr>
+                    <th>Time</th>
+                    <th>Monday</th>
+                    <th>Tuesday</th>
+                    <th>Wednesday</th>
+                    <th>Thursday</th>
+                    <th>Friday</th>
+                </tr>
+                <tr>
+                    <td class="time">8:00 - 10:00</td>
+                    <td>-</td>
+                    <td>Computer Graphics</td>
+                    <td>Augmented Reality</td>
+                    <td>Multimedia Web Programming</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <td class="time">10:00 - 12:00</td>
+                    <td>Artificial Intelligence</td>
+                    <td>-</td>
+                    <td>Computer Graphics Lab</td>
+                    <td>Multimedia Web Programming Lab</td>
+                    <td>Assignment Work</td>
+                </tr>
+                <tr>
+                    <td class="time">2:00 - 4:00</td>
+                    <td>Assignment Work</td>
+                    <td>Cyber Security</td>
+                    <td>-</td>
+                    <td>Augmented Reality Lab</td>
+                    <td>Assignment Work</td>
+                </tr>
+                <tr>
+                    <td class="time">4:00 - 6:00</td>
+                    <td>Group Discussion / Self Study</td>
+                    <td>Cyber Security Lab</td>
+                    <td>Sports / Club Activity</td>
+                    <td>Revision</td>
+                    <td>Free Time</td>
+                </tr>
+            </table>
+        </section>
+    </div>
+</div>
+
+<footer>
+    &copy; 2025 Chang Yen Wei • My Biodata (Cyberpunk Theme).
+</footer>
+</body>
+</html>

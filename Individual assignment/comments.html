@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your Comments - Chang Yen Wei (Cyberpunk)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+    body{
+        font-family:"Segoe UI", Arial, sans-serif;
+        margin:0;
+        background:radial-gradient(circle at top,#22d3ee 0,#0f172a 40%,#020617 100%);
+        color:#e5e7eb;
+        line-height:1.7;
+    }
+
+    header{
+        padding:22px 10px 16px 10px;
+        text-align:center;
+        position:relative;
+        overflow:hidden;
+        border-bottom:2px solid #f97316;
+        box-shadow:0 0 30px rgba(250,204,21,0.4);
+    }
+    header::before{
+        content:"";
+        position:absolute;
+        inset:0;
+        background:linear-gradient(120deg,rgba(244,63,94,0.3),
+                                          rgba(56,189,248,0.25),
+                                          rgba(250,204,21,0.25));
+        mix-blend-mode:screen;
+        opacity:0.5;
+        pointer-events:none;
+    }
+    .header-inner{
+        position:relative;
+        z-index:1;
+    }
+    header h1{
+        margin:0;
+        font-size:24px;
+        letter-spacing:3px;
+        text-transform:uppercase;
+        color:#f9fafb;
+        text-shadow:0 0 8px rgba(56,189,248,0.9);
+    }
+    header p{
+        margin:6px 0 0 0;
+        font-size:13px;
+        color:#e5e7eb;
+        text-transform:uppercase;
+        letter-spacing:2px;
+    }
+
+    .menu{
+        display:flex;
+        list-style:none;
+        padding:6px 6px 10px 6px;
+        margin:0;
+        justify-content:center;
+        background-color:#020617;
+        border-bottom:1px solid rgba(148,163,184,0.4);
+        gap:6px;
+        flex-wrap:wrap;
+    }
+    .menu li{
+        padding:0;
+    }
+    .menu li a{
+        display:inline-block;
+        text-decoration:none;
+        font-size:12px;
+        text-transform:uppercase;
+        letter-spacing:1px;
+        color:#e5e7eb;
+        padding:8px 14px;
+        border-radius:999px;
+        border:1px solid rgba(148,163,184,0.7);
+        background:radial-gradient(circle at top,#0f172a 0,#020617 70%);
+        box-shadow:0 0 10px rgba(59,130,246,0.7);
+        transition:transform 0.2s, box-shadow 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .menu li a:hover{
+        transform:translateY(-2px) scale(1.03);
+        box-shadow:0 0 16px rgba(244,63,94,1);
+        border-color:#f97316;
+        color:#fef3c7;
+    }
+
+    .container{
+        max-width:800px;
+        margin:22px auto 32px auto;
+        padding:0 14px;
+    }
+    .cyber-card{
+        background:rgba(15,23,42,0.94);
+        border-radius:18px;
+        border:1px solid rgba(148,163,184,0.7);
+        box-shadow:0 0 30px rgba(8,47,73,0.9);
+        padding:18px 18px 26px 18px;
+        position:relative;
+        overflow:hidden;
+    }
+    .cyber-card::before,
+    .cyber-card::after{
+        content:"";
+        position:absolute;
+        width:120px;
+        height:120px;
+        border:2px solid rgba(56,189,248,0.4);
+        border-radius:50%;
+        filter:blur(4px);
+        opacity:0.5;
+        pointer-events:none;
+    }
+    .cyber-card::before{
+        top:-60px;
+        left:-30px;
+    }
+    .cyber-card::after{
+        bottom:-70px;
+        right:-10px;
+    }
+    .scan-line{
+        position:absolute;
+        left:0;
+        right:0;
+        top:0;
+        height:2px;
+        background:linear-gradient(90deg,transparent, #22d3ee, #f97316, transparent);
+        animation:scan 3s linear infinite;
+        opacity:0.7;
+    }
+    @keyframes scan{
+        0%{ transform:translateX(-100%); }
+        100%{ transform:translateX(100%); }
+    }
+
+    h2{
+        margin-top:0;
+        font-size:18px;
+        text-transform:uppercase;
+        letter-spacing:2px;
+        color:#facc15;
+        border-bottom:1px solid rgba(148,163,184,0.7);
+        padding-bottom:6px;
+    }
+    p{
+        font-size:14px;
+    }
+
+    form p{
+        margin:10px 0;
+    }
+    label{
+        display:inline-block;
+        width:130px;
+        font-size:13px;
+        color:#e5e7eb;
+    }
+    input[type="text"],
+    input[type="email"],
+    textarea,
+    select{
+        width:70%;
+        padding:6px;
+        border-radius:6px;
+        border:1px solid rgba(148,163,184,0.9);
+        background-color:#020617;
+        color:#e5e7eb;
+        font-size:13px;
+        outline:none;
+        box-shadow:0 0 8px rgba(15,23,42,0.8) inset;
+    }
+    textarea{
+        height:100px;
+        resize:vertical;
+    }
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    textarea:focus,
+    select:focus{
+        border-color:#22d3ee;
+        box-shadow:0 0 10px rgba(34,211,238,0.8);
+    }
+
+    .radio-group label{
+        width:auto;
+        margin-right:10px;
+    }
+
+    .btn{
+        padding:8px 16px;
+        border:none;
+        border-radius:999px;
+        background:linear-gradient(90deg,#22d3ee,#f97316);
+        color:#020617;
+        font-weight:bold;
+        font-size:13px;
+        cursor:pointer;
+        margin-right:8px;
+        box-shadow:0 0 12px rgba(56,189,248,0.9);
+        transition:transform 0.2s, box-shadow 0.2s;
+    }
+    .btn:hover{
+        transform:translateY(-1px) scale(1.02);
+        box-shadow:0 0 18px rgba(244,63,94,1);
+    }
+
+    ul.contact-list{
+        padding-left:18px;
+        font-size:14px;
+    }
+
+    footer{
+        text-align:center;
+        padding:12px;
+        font-size:11px;
+        color:#9ca3af;
+        background-color:#020617;
+        border-top:1px solid rgba(148,163,184,0.4);
+    }
+
+    @media (max-width:700px){
+        .container{
+            margin:18px 8px 26px 8px;
+        }
+        .cyber-card{
+            padding:14px 12px 24px 12px;
+        }
+        label{
+            display:block;
+            margin-bottom:4px;
+            width:auto;
+        }
+        input[type="text"],
+        input[type="email"],
+        textarea,
+        select{
+            width:100%;
+        }
+    }
+</style>
+
+<script type="text/javascript">
+function validateCommentForm(){
+    var name    = document.getElementById("name").value;
+    var email   = document.getElementById("email").value;
+    var comment = document.getElementById("comment").value;
+
+    if(name === "" || email === "" || comment === ""){
+        alert("Please fill in your Name, Email and Comment before submitting.");
+        return false;
+    }
+    if(email.indexOf("@") === -1 || email.indexOf(".") === -1){
+        alert("Please enter a valid email address.");
+        return false;
+    }
+    alert("Thank you for your feedback, " + name + "!");
+    return true;   // allow form submission (for demo you can change to false)
+}
+</script>
+</head>
+
+<body>
+<header>
+    <div class="header-inner">
+        <h1>Comments</h1>
+        <p>Share Your Feedback • Cyberpunk Theme</p>
+    </div>
+</header>
+
+<ul class="menu">
+    <li><a href="index.html">Homepage</a></li>
+    <li><a href="biodata.html">My Biodata</a></li>
+    <li><a href="portfolio.html">My Portfolio</a></li>
+    <li><a href="video.html">My Video</a></li>
+    <li><a href="comments.html">Comments</a></li>
+</ul>
+
+<div class="container">
+    <div class="cyber-card">
+        <div class="scan-line"></div>
+
+        <section>
+            <h2>Feedback Form</h2>
+            <p>
+                Please share your comments or suggestions about this personal webpage.
+                Your feedback will help me improve my future multimedia and web projects.
+            </p>
+
+            <form name="commentForm" method="post" action="#"
+                  onsubmit="return validateCommentForm();">
+                <p>
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="txtName">
+                </p>
+                <p>
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="txtEmail">
+                </p>
+                <p>
+                    <label>Rate this site:</label>
+                    <span class="radio-group">
+                        <label><input type="radio" name="rating" value="Excellent"> Excellent</label>
+                        <label><input type="radio" name="rating" value="Good"> Good</label>
+                        <label><input type="radio" name="rating" value="Fair"> Fair</label>
+                        <label><input type="radio" name="rating" value="Poor"> Poor</label>
+                    </span>
+                </p>
+                <p>
+                    <label for="comment">Comment:</label>
+                    <textarea id="comment" name="txtComment"></textarea>
+                </p>
+                <p>
+                    <label for="purpose">How did you find this site?</label>
+                    <select id="purpose" name="selPurpose">
+                        <option value="">-- Please Select --</option>
+                        <option value="Coursework">Coursework</option>
+                        <option value="Friend">Friend / Classmate</option>
+                        <option value="Search">Search Engine</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </p>
+                <p>
+                    <input type="submit" value="Submit" class="btn">
+                    <input type="reset"  value="Reset"  class="btn">
+                </p>
+            </form>
+        </section>
+
+        <section style="margin-top:20px;">
+            <h2>Contact Information</h2>
+            <p>If you would like to connect or discuss projects, you may reach me at:</p>
+            <ul class="contact-list">
+                <li>Email: <strong>CHANGYENWE@bi23.iluv.ums.edu.my</strong></li>
+                <li>Instagram: <strong>@ywei306_</strong></li>
+                <li>LinkedIn: <strong>linkedin.com/in/yourprofile</strong> (placeholder)</li>
+            </ul>
+        </section>
+    </div>
+</div>
+
+<footer>
+    &copy; 2025 Chang Yen Wei • Comments &amp; Feedback (Cyberpunk Theme).
+</footer>
+</body>
+</html>

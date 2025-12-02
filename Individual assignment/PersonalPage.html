@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My Personal Homepage - Chang Yen Wei</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    /* ========== GLOBAL ========== */
+    body{
+        font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+        margin:0;
+        line-height:1.7;
+        color:#e5e7eb;
+        background:radial-gradient(circle at top, #22d3ee 0, #0f172a 40%, #020617 100%);
+    }
+
+    /* ========== HEADER ========== */
+    header{
+        position:relative;
+        text-align:center;
+        padding:22px 10px 18px 10px;
+        border-bottom:2px solid #f97316;
+        box-shadow:0 0 30px rgba(250,204,21,0.35);
+        overflow:hidden;
+    }
+    header::before{
+        content:"";
+        position:absolute;
+        inset:0;
+        background:linear-gradient(120deg,
+            rgba(244,63,94,0.35),
+            rgba(56,189,248,0.3),
+            rgba(250,204,21,0.25)
+        );
+        mix-blend-mode:screen;
+        opacity:0.6;
+        pointer-events:none;
+    }
+    header h1{
+        position:relative;
+        margin:0;
+        font-size:24px;
+        letter-spacing:3px;
+        text-transform:uppercase;
+        color:#f9fafb;
+        text-shadow:0 0 10px rgba(56,189,248,1);
+    }
+    header p{
+        position:relative;
+        margin:6px 0 0 0;
+        font-size:13px;
+        text-transform:uppercase;
+        letter-spacing:2px;
+        color:#e5e7eb;
+    }
+
+    /* ========== NAVIGATION ========== */
+    .menu{
+        display:flex;
+        list-style-type:none;
+        padding:6px;
+        margin:0;
+        justify-content:center;
+        gap:6px;
+        background-color:#020617;
+        border-bottom:1px solid rgba(148,163,184,0.4);
+        flex-wrap:wrap;
+    }
+    .menu li{
+        padding:0;
+        margin:0;
+    }
+    .menu li a{
+        display:inline-block;
+        text-decoration:none;
+        color:#e5e7eb;
+        font-weight:600;
+        font-size:12px;
+        text-transform:uppercase;
+        letter-spacing:1px;
+        padding:8px 14px;
+        border-radius:999px;
+        border:1px solid rgba(148,163,184,0.7);
+        background:radial-gradient(circle at top,#0f172a 0,#020617 70%);
+        box-shadow:0 0 10px rgba(59,130,246,0.6);
+        transition:transform 0.2s, box-shadow 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .menu li a:hover{
+        transform:translateY(-2px) scale(1.05);
+        box-shadow:0 0 16px rgba(244,63,94,1);
+        border-color:#f97316;
+        color:#fef3c7;
+    }
+
+    /* ========== MAIN CONTAINER ========== */
+    .container{
+        max-width:1100px;
+        margin:24px auto 30px auto;
+        padding:0 16px 30px 16px;
+    }
+
+    .card{
+        background:rgba(15,23,42,0.96);
+        border-radius:18px;
+        border:1px solid rgba(148,163,184,0.7);
+        box-shadow:0 0 30px rgba(8,47,73,0.9);
+        padding:18px 18px 26px 18px;
+        position:relative;
+        overflow:hidden;
+    }
+    .card::before,
+    .card::after{
+        content:"";
+        position:absolute;
+        width:120px;
+        height:120px;
+        border-radius:50%;
+        border:2px solid rgba(56,189,248,0.35);
+        filter:blur(4px);
+        opacity:0.5;
+        pointer-events:none;
+    }
+    .card::before{
+        top:-60px;
+        left:-30px;
+    }
+    .card::after{
+        bottom:-70px;
+        right:-10px;
+    }
+
+    /* moving scan line */
+    .scan-line{
+        position:absolute;
+        left:0;
+        right:0;
+        top:0;
+        height:2px;
+        background:linear-gradient(90deg,transparent,#22d3ee,#f97316,transparent);
+        animation:scan 3s linear infinite;
+        opacity:0.8;
+    }
+    @keyframes scan{
+        0%{ transform:translateX(-100%); }
+        100%{ transform:translateX(100%); }
+    }
+
+    /* ========== FLASH BANNER ========== */
+    .flash-banner{
+        margin:14px auto 10px auto;
+        padding:10px 12px;
+        text-align:center;
+        font-size:13px;
+        font-weight:bold;
+        color:#fef3c7;
+        background:linear-gradient(90deg,#22d3ee,#f97316,#a855f7);
+        border-radius:999px;
+        box-shadow:0 0 18px rgba(56,189,248,0.9);
+        text-transform:uppercase;
+        letter-spacing:1px;
+        position:relative;
+        z-index:1;
+    }
+
+    /* ========== INTRO SECTION ========== */
+    .intro{
+        display:flex;
+        flex-wrap:wrap;
+        gap:24px;
+        align-items:center;
+        margin-top:18px;
+        position:relative;
+        z-index:1;
+    }
+    .intro-text{
+        flex:1 1 280px;
+        color:#e5e7eb;
+    }
+    .intro-text h2{
+        margin-top:0;
+        font-size:18px;
+        text-transform:uppercase;
+        letter-spacing:2px;
+        color:#facc15;
+        border-bottom:1px solid rgba(148,163,184,0.7);
+        padding-bottom:6px;
+    }
+
+    .intro-img{
+        flex:0 0 240px;
+        text-align:center;
+    }
+
+    .profile-frame{
+        width:220px;
+        height:220px;
+        border-radius:50%;
+        padding:5px;
+        background:conic-gradient(from 120deg,#22d3ee,#f97316,#a855f7,#22d3ee);
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        box-shadow:0 0 26px rgba(56,189,248,0.9),
+                   0 0 40px rgba(168,85,247,0.4);
+    }
+    .profile-pic{
+        width:210px;
+        height:210px;
+        object-fit:cover;
+        border-radius:50%;
+        background:#020617;
+        border:none;
+        box-shadow:0 0 18px rgba(15,23,42,0.9);
+        transition:transform 0.3s, box-shadow 0.3s;
+    }
+    .profile-pic:hover{
+        transform:scale(1.06);
+        box-shadow:0 0 24px rgba(244,63,94,0.9);
+    }
+    .hint{
+        font-size:11px;
+        color:#9ca3af;
+        margin-top:6px;
+    }
+
+    /* ========== SKILLS SECTION ========== */
+    .skills{
+        margin-top:26px;
+        position:relative;
+        z-index:1;
+    }
+    .skills h2{
+        margin-top:0;
+        font-size:18px;
+        text-transform:uppercase;
+        letter-spacing:2px;
+        color:#facc15;
+        border-bottom:1px solid rgba(148,163,184,0.7);
+        padding-bottom:6px;
+        margin-bottom:10px;
+    }
+    .skills ul{
+        list-style:none;
+        padding-left:0;
+        color:#e5e7eb;
+        columns:2;
+        column-gap:40px;
+        font-size:14px;
+    }
+    .skills li::before{
+        content:"• ";
+        color:#22d3ee;
+    }
+
+    /* ========== FOOTER ========== */
+    footer{
+        text-align:center;
+        padding:12px;
+        background-color:#020617;
+        color:#9ca3af;
+        font-size:11px;
+        border-top:1px solid rgba(148,163,184,0.4);
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width:700px){
+        .menu{
+            flex-direction:column;
+        }
+        .container{
+            margin:18px 8px 26px 8px;
+            padding:0;
+        }
+        .card{
+            padding:14px 12px 24px 12px;
+        }
+        .skills ul{
+            columns:1;
+        }
+    }
+</style>
+
+</head>
+<body>
+<header>
+    <h1>Welcome to My Personal Webpage</h1>
+    <p>Your one-stop destination to learn about me</p>
+</header>
+
+<ul class="menu">
+    <li><a href="index.html">Homepage</a></li>
+    <li><a href="biodata.html">My Biodata</a></li>
+    <li><a href="portfolio.html">My Portfolio</a></li>
+    <li><a href="video.html">My Video</a></li>
+    <li><a href="comments.html">Comments</a></li>
+</ul>
+
+<div class="container">
+    <div class="card">
+        <div class="scan-line"></div>
+
+        <div class="flash-banner">
+      Yo, what'sup&nbsp; </div>
+
+        <section class="intro">
+            <div class="intro-text">
+                <h2>Introduction</h2>
+                <p>
+                    Hello! I'm <strong>Chang Yen Wei</strong>, a student who is passionate about web development,
+                    design, and multimedia technology. This personal website is created for my Multimedia Web
+                    Programming course to showcase my profile, skills, and selected projects.
+                </p>
+                <p>
+                    Through this site, you can explore my biodata, view my portfolio, watch a short multimedia video,
+                    and leave your comments or feedback. I aim to combine creativity and technical skills to design
+                    interfaces that are both visually appealing and easy to use.
+                </p>
+            </div>
+
+            <div class="intro-img">
+                <div class="profile-frame">
+                    <!-- Change the src to the correct path of your image -->
+                    <img src="imagesprofile.jpg" alt="Profile Picture of Chang Yen Wei" class="profile-pic">
+                </div>
+                <div class="hint">(Hover to zoom in)</div>
+            </div>
+        </section>
+
+        <section class="skills">
+            <h2>Skills &amp; Interests</h2>
+            <ul>
+                <li>HTML, CSS, JavaScript</li>
+                <li>Graphic Design</li>
+                <li>UI / UX Design</li>
+                <li>Video Editing</li>
+                <li>Animation</li>
+                <li>Photography</li>
+                <li>3D Modelling</li>
+                <li>Augmented Reality (AR)</li>
+            </ul>
+        </section>
+    </div>
+</div>
+
+<footer>
+    &copy; 2025 Chang Yen Wei. All rights reserved.
+</footer>
+
+</body>
+</html>
